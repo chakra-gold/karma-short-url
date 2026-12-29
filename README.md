@@ -2,6 +2,14 @@
 
 This is a URL shortener project using Redis as the database. It allows creating short URLs and redirecting to the original long URLs. The project is developed in Node.js and uses pnpm as the package manager, but it can also be used with npm or yarn.
 
+**Status:** inactive since 06/07/2024 (last commit). Version 1.0.0 in `package.json`.
+
+## Recap (2024)
+
+- 04/07/2024: first version, an Express server that creates short IDs and stores the URLs in Redis.
+- 06/07/2024: Redis connection with user and password, the `/:key/:id` route to read under a key other than `REDIS_KEY`, `env.example`, a Redis backup script and a fuller README; a follow-up fix to the Redis connection.
+- No commits since 06/07/2024.
+
 ## Requirements
 
 Make sure you have the following software installed:
@@ -110,8 +118,17 @@ Response:
 ## Development
 
 ```ssh
-pnpm dev
+cp env.example .env
+pnpm install
+pnpm dev        # nodemon
+pnpm start      # node index
 ```
+
+`GET /` answers with a small JSON health response.
+
+## Backup
+
+`scripts/backup.sh` loads `.env` and saves a Redis RDB snapshot with `redis-cli --rdb` into `./backups/`, one file per run with a timestamp in the name.
 
 ## To start the application in production, it is recommended to use PM2:
 
